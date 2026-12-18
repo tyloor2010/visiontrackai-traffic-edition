@@ -1,0 +1,6 @@
+CREATE POLICY traffic_recordings_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id='traffic-recordings' AND (storage.foldername(name))[1]=(select auth.uid())::text);
+CREATE POLICY traffic_recordings_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id='traffic-recordings' AND (storage.foldername(name))[1]=(select auth.uid())::text);
+CREATE POLICY traffic_recordings_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id='traffic-recordings' AND (storage.foldername(name))[1]=(select auth.uid())::text);
+CREATE FUNCTION public.create_traffic_profile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.profiles(id, full_name, job_title) VALUES (NEW.id, left(coalesce(nullif(NEW.raw_user_meta_data->>'full_name',''),'Not set'),100), 'Not set') ON CONFLICT (id) DO NOTHING; RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.create_traffic_profile() FROM PUBLIC;
+CREATE TRIGGER on_traffic_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.create_traffic_profile();

@@ -1,8 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, UserRoundPlus } from "lucide-react";
 import { useState } from "react";
 
-import city from "@/assets/traffic-city.jpg.asset.json";
+import { CityVideo } from "@/components/site/city-video";
 import { BenchmarksSection } from "@/components/site/benchmarks-section";
 import { ContactDialog } from "@/components/site/contact-dialog";
 import { DemoSection } from "@/components/site/demo-section";
@@ -74,14 +74,7 @@ function Index() {
           id="top"
           className="relative isolate flex min-h-screen w-full flex-col overflow-hidden bg-background text-foreground"
         >
-          <img
-            src={city.url}
-            alt="City junction with traffic cameras and connected road monitoring"
-            width={736}
-            height={736}
-            fetchPriority="high"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]"
-          />
+          <CityVideo />
           <div className="scrim-top absolute inset-0 -z-10" />
           <div className="scrim-side absolute inset-0 -z-10" />
 
@@ -111,15 +104,15 @@ function Index() {
                 </a>
               ))}
             </nav>
-            <a
-              href="#demo"
+            <Link
+              to="/dashboard"
               className="flex items-center gap-2 justify-self-end rounded-full border border-foreground/50 py-[0.45em] pl-[0.5em] pr-[1.4em] text-[clamp(0.625rem,0.82vw,0.875rem)] font-semibold backdrop-blur-sm transition-colors hover:bg-foreground/10"
             >
               <span className="grid size-[2em] place-items-center rounded-full border border-foreground/50">
                 <UserRoundPlus className="size-[1em]" />
               </span>
-              Traffic Preview
-            </a>
+              Dashboard
+            </Link>
             <MobileMenu onContact={() => setContactOpen(true)} />
           </header>
 
