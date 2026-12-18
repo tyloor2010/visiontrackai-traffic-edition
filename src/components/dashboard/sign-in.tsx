@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 
 export function DashboardSignIn() {
   const [busy, setBusy] = useState(false);
@@ -9,10 +9,13 @@ export function DashboardSignIn() {
     setBusy(true);
     setError("");
     try {
-      const result = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: `${window.location.origin}/dashboard`,
+      const { error: signInError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/dashboard`,
+        },
       });
-      if (result.error) setError("Sign-in could not be completed. Please try again.");
+      if (signInError) setError("Sign-in could not be completed. Please try again.");
     } catch {
       setError("Sign-in could not be completed. Please try again.");
     } finally {

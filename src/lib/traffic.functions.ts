@@ -40,7 +40,7 @@ export const getTrafficProfile = createServerFn({ method: "GET" })
   });
 export const saveTrafficProfile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => profileSchema.parse(v))
+  .validator((v) => profileSchema.parse(v))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("profiles")
@@ -50,7 +50,7 @@ export const saveTrafficProfile = createServerFn({ method: "POST" })
   });
 export const listTrafficSources = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => listSchema.parse(v))
+  .validator((v) => listSchema.parse(v))
   .handler(async ({ data, context }) => {
     const offset = (data.page - 1) * 12;
     const {
@@ -69,7 +69,7 @@ export const listTrafficSources = createServerFn({ method: "GET" })
   });
 export const saveTrafficSource = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => sourceSchema.parse(v))
+  .validator((v) => sourceSchema.parse(v))
   .handler(async ({ data, context }) => {
     if (data.kind === "upload") {
       if (!data.storage_path.startsWith(`${context.userId}/`) || data.storage_path.includes(".."))
@@ -98,7 +98,7 @@ export const saveTrafficSource = createServerFn({ method: "POST" })
   });
 export const getSourcePlayback = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => z.object({ id: z.uuid() }).parse(v))
+  .validator((v) => z.object({ id: z.uuid() }).parse(v))
   .handler(async ({ data, context }) => {
     const { data: source, error } = await context.supabase
       .from("traffic_sources")
@@ -118,7 +118,7 @@ export const getSourcePlayback = createServerFn({ method: "GET" })
   });
 export const saveTrafficObservation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => observationSchema.parse(v))
+  .validator((v) => observationSchema.parse(v))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("traffic_observations")
@@ -129,7 +129,7 @@ export const saveTrafficObservation = createServerFn({ method: "POST" })
   });
 export const saveTrafficIncident = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => incidentSchema.parse(v))
+  .validator((v) => incidentSchema.parse(v))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("traffic_incidents")
@@ -140,7 +140,7 @@ export const saveTrafficIncident = createServerFn({ method: "POST" })
   });
 export const listTrafficIncidents = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => listSchema.parse(v))
+  .validator((v) => listSchema.parse(v))
   .handler(async ({ data, context }) => {
     const offset = (data.page - 1) * 20;
     let query = context.supabase
@@ -161,7 +161,7 @@ export const listTrafficIncidents = createServerFn({ method: "GET" })
   });
 export const listTrafficObservations = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => listSchema.parse(v))
+  .validator((v) => listSchema.parse(v))
   .handler(async ({ data, context }) => {
     const offset = (data.page - 1) * 20;
     const {
@@ -180,7 +180,7 @@ export const listTrafficObservations = createServerFn({ method: "GET" })
   });
 export const reviewTrafficIncident = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v) => reviewSchema.parse(v))
+  .validator((v) => reviewSchema.parse(v))
   .handler(async ({ data, context }) => {
     const { data: profile, error: profileError } = await context.supabase
       .from("profiles")

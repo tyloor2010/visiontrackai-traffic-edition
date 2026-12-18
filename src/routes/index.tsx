@@ -31,11 +31,17 @@ export const Route = createFileRoute("/")({
           "Manage traffic sources, record road activity and review incidents in one place. Explore the Vision Box concept for local camera processing and connected traffic regulation.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://visiontrackaitrafficregulationedition.lovable.app/" },
+      {
+        property: "og:url",
+        content: "https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "canonical", href: "https://visiontrackaitrafficregulationedition.lovable.app/" },
+      {
+        rel: "canonical",
+        href: "https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/",
+      },
     ],
   }),
   component: Index,

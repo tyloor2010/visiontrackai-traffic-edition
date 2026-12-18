@@ -26,14 +26,14 @@ export const Route = createFileRoute("/dashboard")({
       { property: "og:type", content: "website" },
       {
         property: "og:url",
-        content: "https://visiontrackaitrafficregulationedition.lovable.app/dashboard",
+        content: "https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/dashboard",
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
         rel: "canonical",
-        href: "https://visiontrackaitrafficregulationedition.lovable.app/dashboard",
+        href: "https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/dashboard",
       },
     ],
   }),

@@ -74,7 +74,7 @@ export function ContactDialog({ open, onOpenChange }: ContactDialogProps) {
 
         {sent ? (
           <div role="status" className="rounded-xl border border-safe/50 px-4 py-6 text-center">
-            <p className="font-display text-sm text-safe">Message sent</p>
+            <p className="font-display text-sm text-safe">Message received</p>
             <p className="mt-2 text-sm text-foreground/75">Thank you for reaching out.</p>
           </div>
         ) : (
