@@ -10,4 +10,4 @@
 - Complete: readable sizing checked at 320, 390, 768, 965 and 1280 pixels across showcase sections, contact and menu, and signed-in dashboard forms using a temporary test account.
 
 - Complete: explicit public Cloud browser configuration; production configuration tested with all four connection environment variables absent; home and dashboard pass in preview; all 11 tests pass.
-- In progress: owner approved republishing; publish requested; verify the home page and dashboard on the live URL once deployment completes.
+- Complete: approved republish verified on the live URL; home and dashboard return 200 and pass browser interaction checks without the missing-configuration error.
