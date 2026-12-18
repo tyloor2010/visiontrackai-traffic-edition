@@ -36,3 +36,5 @@ use the editor.
 - Contact messages are stored in `contact_submissions` from server code, then emailed with `notifyOwner`. Why: no message may depend on email alone.
 
 - The public `/dashboard` route composes `src/components/dashboard/*`; signed-in operations use `src/lib/traffic.functions.ts` and caller-scoped Lovable Cloud policies. Why: everyone can open the control centre without exposing saved camera addresses or operator records.
+
+- Vite explicitly defines the public Cloud browser URL and publishable key for deployment; never define private credentials or edit generated Cloud clients. Why: published bundles must not depend on missing build-time environment injection.

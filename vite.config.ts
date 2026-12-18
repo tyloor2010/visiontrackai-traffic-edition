@@ -9,7 +9,18 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Public connection defaults keep published browser bundles independent of
+// missing build-time VITE_* variables. Never put a private credential here.
+const cloudPublicUrl = "https://c--88ac208f-90bd-4a61-aef9-3995152d4f4a-prod.lovable.cloud";
+const cloudPublishableKey = "sb_publishable_-dqoO-Z5ktMeneIHLqdEIw_NypVeh-q";
+
 export default defineConfig({
+  vite: {
+    define: {
+      "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(cloudPublicUrl),
+      "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(cloudPublishableKey),
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
