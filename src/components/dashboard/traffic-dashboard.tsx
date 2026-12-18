@@ -62,12 +62,13 @@ const KIND_NAMES = {
   manual: "Manual entry",
   example: "Example imagery",
 };
-const PANEL = "rounded-xl border border-foreground/15 bg-background/70 p-5 backdrop-blur-md sm:p-6";
+const PANEL =
+  "rounded-xl border border-foreground/15 bg-background/70 min-w-0 p-4 backdrop-blur-md sm:p-6";
 const INPUT =
   "mt-2 block w-full min-w-0 rounded-lg border border-foreground/25 bg-background px-3 py-2.5 text-sm text-foreground outline-hidden focus:border-ice";
 const BUTTON =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-foreground/30 px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-foreground/10 disabled:opacity-40";
-const EYEBROW = "text-[10px] font-semibold uppercase tracking-[0.18em] text-ice/70";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-foreground/30 min-h-11 px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-foreground/10 disabled:opacity-40";
+const EYEBROW = "text-xs font-semibold uppercase tracking-[0.18em] text-ice/70";
 function value(form: FormData, name: string) {
   return String(form.get(name) ?? "");
 }
@@ -109,11 +110,11 @@ function Pagination({
   onPage: (page: number) => void;
 }) {
   return (
-    <div className="mt-5 flex items-center justify-between gap-3 text-xs text-foreground/60">
+    <div className="mt-5 grid gap-3 text-xs sm:flex sm:items-center sm:justify-between text-foreground/60">
       <span>
         {total} records · Page {page} of {Math.max(1, Math.ceil(total / size))}
       </span>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button className={BUTTON} disabled={page <= 1} onClick={() => onPage(page - 1)}>
           Previous page
         </button>
@@ -287,14 +288,14 @@ export function TrafficDashboard({
         />
         <div className="absolute inset-0 bg-linear-to-b from-background/30 to-background" />
       </div>
-      <header className="relative flex flex-wrap items-center justify-between gap-4 border-b border-foreground/15 px-[4.7vw] py-6">
+      <header className="relative grid items-center gap-4 sm:flex sm:justify-between border-b border-foreground/15 px-[4.7vw] py-6">
         <Link to="/" className="font-display text-lg tracking-wide">
           VisionTrack
-          <span className="ml-3 hidden font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/50 sm:inline">
+          <span className="ml-3 hidden font-sans text-xs uppercase tracking-[0.2em] text-foreground/50 sm:inline">
             Traffic control
           </span>
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-end">
           <Link to="/" className="text-xs text-foreground/60">
             Back to site <ArrowUpRight className="inline size-3" />
           </Link>
@@ -333,7 +334,7 @@ export function TrafficDashboard({
           <p className="py-10 text-sm text-foreground/60">Checking your session…</p>
         ) : !user ? (
           <>
-            <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <section className={PANEL}>
                 <p className={EYEBROW}>Open to everyone</p>
                 <h2 className="mt-4 font-display text-xl text-ice">
@@ -481,7 +482,7 @@ export function TrafficDashboard({
                       <article key={metric.label} className={PANEL}>
                         <p className={EYEBROW}>{metric.label}</p>
                         <p className="mt-5 font-display text-3xl text-ice">{metric.val ?? "—"}</p>
-                        <p className="mt-3 text-[10px] text-foreground/45">{metric.unit}</p>
+                        <p className="mt-3 text-xs text-foreground/45">{metric.unit}</p>
                       </article>
                     ))}
                   </div>
@@ -550,7 +551,7 @@ export function TrafficDashboard({
                               <Camera className="size-5 shrink-0 text-ice/60" />
                             )}
                           </div>
-                          <p className="mt-4 text-[10px] text-foreground/45">
+                          <p className="mt-4 text-xs text-foreground/45">
                             {source.kind === "camera"
                               ? "Saved address · connection not verified"
                               : source.kind === "upload"
@@ -762,7 +763,7 @@ export function TrafficDashboard({
                       }
                     >
                       <Field label="Traffic source">{sourceSelect}</Field>
-                      <p className="text-[10px] text-foreground/45">
+                      <p className="text-xs text-foreground/45">
                         Shows non-example sources from source page {sourcePage}. Change the source
                         page in Traffic sources if needed.
                       </p>
@@ -869,8 +870,8 @@ export function TrafficDashboard({
                       speeds. Your totals will update from these records.
                     </Empty>
                   ) : (
-                    <div className="mt-5 overflow-x-auto">
-                      <table className="w-full text-left text-xs">
+                    <div className="mt-5 max-w-full overflow-x-auto">
+                      <table className="w-full min-w-[560px] text-left text-xs">
                         <thead className="text-foreground/45">
                           <tr>
                             {["Location / source", "Observed at", "Lane", "Vehicles", "Speed"].map(
@@ -977,11 +978,11 @@ export function TrafficDashboard({
                                   / {incident.traffic_sources?.name}
                                 </span>
                               </h3>
-                              <p className="mt-2 text-[10px] text-foreground/45">
+                              <p className="mt-2 text-xs text-foreground/45">
                                 {incident.traffic_sources?.location} · {date(incident.occurred_at)}
                               </p>
                             </div>
-                            <label className="text-[10px] text-foreground/60">
+                            <label className="text-xs text-foreground/60">
                               Review status
                               <select
                                 aria-label={`Review status for ${incident.kind}`}
@@ -1090,7 +1091,7 @@ export function TrafficDashboard({
                   )}
                 </section>
               )}
-              <p className="text-[10px] leading-6 text-foreground/40">
+              <p className="text-xs leading-6 text-foreground/40">
                 Private workspace · camera availability is verified only when you open and play a
                 stream. Vision Box detection, RTSP conversion and automatic incident delivery still
                 require a real device connection.

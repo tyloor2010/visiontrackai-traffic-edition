@@ -44,10 +44,10 @@ export function ProblemSection() {
         {PROBLEMS.map((problem, i) => (
           <article key={problem.title} className={PANEL}>
             <p className={EYEBROW}>Constraint 0{i + 1}</p>
-            <p className="mt-6 font-display text-[clamp(1.6rem,2.4vw,2.6rem)] leading-none">
+            <p className="mt-6 font-display text-[clamp(1.6rem,2.4vw,2.6rem)] leading-tight">
               {problem.metric}
             </p>
-            <p className="mt-3 text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-foreground/75">
+            <p className="mt-3 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-foreground/75">
               {problem.caption}
             </p>
             <h3 className="mt-8 border-t border-foreground/15 pt-6 font-display text-base text-ice">

@@ -41,7 +41,7 @@ function Flow({ steps, highlight }: { steps: string[]; highlight: boolean }) {
         return (
           <li key={step}>
             <div
-              className={`rounded-full border px-5 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.06em] backdrop-blur-sm ${
+              className={`rounded-full border px-5 py-2.5 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] backdrop-blur-sm ${
                 highlight && last
                   ? "border-safe/60 text-safe"
                   : highlight

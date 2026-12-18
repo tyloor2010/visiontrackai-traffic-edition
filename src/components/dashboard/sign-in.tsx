@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
 
 export function DashboardSignIn() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  async function signIn(provider: "google" | "lovable") {
+  async function signIn() {
     setBusy(true);
     setError("");
     try {
-      const result = await lovable.auth.signInWithOAuth(provider, {
+      const result = await lovable.auth.signInWithOAuth("google", {
         redirect_uri: `${window.location.origin}/dashboard`,
       });
       if (result.error) setError("Sign-in could not be completed. Please try again.");
@@ -26,7 +25,7 @@ export function DashboardSignIn() {
         type="button"
         variant="outline"
         disabled={busy}
-        onClick={() => void signIn("google")}
+        onClick={() => void signIn()}
         className="h-11 w-full gap-[10px] rounded-full px-3 text-sm font-medium"
         style={{ background: "#131314", borderColor: "#8E918F", color: "#E3E3E3" }}
       >
@@ -49,16 +48,6 @@ export function DashboardSignIn() {
           />
         </svg>
         Continue with Google
-      </Button>
-      <Button
-        type="button"
-        variant="outline"
-        disabled={busy}
-        onClick={() => void signIn("lovable")}
-        className="h-11 w-full rounded-full text-sm font-medium"
-      >
-        <LovableMark className="size-[18px]" />
-        Continue with Lovable
       </Button>
       {error && (
         <p role="alert" className="text-sm text-destructive">

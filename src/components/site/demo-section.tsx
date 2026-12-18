@@ -103,7 +103,7 @@ export function DemoSection() {
             />
           </div>
           <p
-            className="px-2 pt-3 font-mono text-[0.65rem] leading-relaxed text-foreground/65"
+            className="px-2 pt-3 font-mono text-xs leading-relaxed text-foreground/65"
             aria-live="polite"
           >
             {view.note}
@@ -174,7 +174,7 @@ export function DemoSection() {
         {showPacket && (
           <pre
             id="example-event-packet"
-            className="mt-6 overflow-x-auto rounded-xl border border-foreground/15 p-4 font-mono text-xs leading-loose text-ice"
+            className="mt-6 max-w-full overflow-x-auto rounded-xl border border-foreground/15 p-4 font-mono text-xs leading-loose text-ice"
           >
             {JSON.stringify(
               {

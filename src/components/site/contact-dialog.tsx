@@ -60,7 +60,7 @@ export function ContactDialog({ open, onOpenChange }: ContactDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto rounded-2xl border-foreground/20 bg-background/95 p-7 backdrop-blur-xl max-sm:w-[calc(100vw-2rem)] max-sm:rounded-2xl">
+      <DialogContent className="max-h-[90dvh] max-w-lg overflow-y-auto rounded-2xl border-foreground/20 bg-background/95 p-5 sm:p-7 backdrop-blur-xl max-sm:w-[calc(100vw-2rem)] max-sm:rounded-2xl">
         <DialogHeader>
           <p className={EYEBROW}>VisionTrack: Traffic (Vision Box)</p>
           <DialogTitle className="font-display text-xl font-normal text-ice">

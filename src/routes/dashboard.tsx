@@ -15,7 +15,7 @@ export const Route = createFileRoute("/dashboard")({
       {
         name: "description",
         content:
-          "Manage your traffic sources, record vehicle observations and review incidents with saved operator attribution.",
+          "VisionTrack traffic management dashboard: save camera sources and recordings, record vehicle observations, and review incidents with operator names and job titles.",
       },
       { property: "og:title", content: "Traffic Control Centre — VisionTrack" },
       {
@@ -24,7 +24,17 @@ export const Route = createFileRoute("/dashboard")({
           "Camera streams, uploaded recordings and manual traffic records in one control centre.",
       },
       { property: "og:type", content: "website" },
+      {
+        property: "og:url",
+        content: "https://visiontrackaitrafficregulationedition.lovable.app/dashboard",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://visiontrackaitrafficregulationedition.lovable.app/dashboard",
+      },
     ],
   }),
   component: DashboardPage,

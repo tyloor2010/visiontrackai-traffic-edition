@@ -4,13 +4,13 @@ import type { ReactNode } from "react";
 export const PANEL = "border-t border-foreground/30 pt-6 text-glow";
 /** Frosted glass surface for the dashboard, like the first screen's scroll circle. */
 export const GLASS =
-  "rounded-[1.75rem] border border-foreground/30 bg-background/45 p-6 backdrop-blur-md";
-export const EYEBROW = "text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-foreground/70";
+  "rounded-[1.75rem] border border-foreground/30 bg-background/45 p-5 sm:p-6 backdrop-blur-md";
+export const EYEBROW = "text-xs font-semibold uppercase tracking-[0.08em] text-foreground/70";
 /** Small uppercase copy, the same voice as the first screen's supporting text. */
 export const COPY =
-  "text-[clamp(0.66rem,0.78vw,0.8rem)] font-semibold uppercase leading-[1.65] tracking-[0.04em] text-foreground/90";
+  "text-[0.8125rem] lg:text-sm font-semibold uppercase leading-[1.65] tracking-[0.04em] text-foreground/90";
 export const PILL =
-  "inline-flex items-center justify-center gap-3 rounded-full border border-foreground/50 px-5 py-2.5 text-xs font-semibold backdrop-blur-sm transition-colors hover:bg-foreground/10";
+  "inline-flex items-center justify-center gap-3 rounded-full border border-foreground/50 min-h-11 px-5 py-2.5 text-sm font-semibold backdrop-blur-sm transition-colors hover:bg-foreground/10";
 
 interface SectionProps {
   id: string;
@@ -26,7 +26,7 @@ export function Section({ id, index, label, title, intro, children }: SectionPro
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="relative isolate overflow-hidden px-[4.7vw] py-24 max-md:px-5 md:min-h-screen md:py-[7vw]"
+      className="relative isolate overflow-hidden px-[4.7vw] py-16 max-md:px-5 md:min-h-screen md:py-[7vw]"
     >
       <div className="scrim-section absolute inset-0 -z-10" />
       <div
@@ -38,7 +38,7 @@ export function Section({ id, index, label, title, intro, children }: SectionPro
         ))}
         <div />
       </div>
-      <div className="relative">
+      <div className="relative min-w-0">
         <p className="text-glow text-[clamp(0.9rem,1.35vw,1.5rem)] font-medium uppercase tracking-[0.04em]">
           {index}. {label}
         </p>

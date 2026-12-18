@@ -11,11 +11,13 @@ export function SiteFooter({ onContact }: { onContact: () => void }) {
     >
       <div className="grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <p className="font-display text-xl text-ice">VisionTrack: Traffic (Vision Box)</p>
-          <p className="mt-4 max-w-md text-[0.7rem] font-semibold uppercase leading-[1.6] tracking-[0.04em] text-foreground/70">
+          <p className="font-display text-base leading-relaxed text-ice lg:text-xl">
+            VisionTrack: Traffic (Vision Box)
+          </p>
+          <p className="mt-4 max-w-md text-[0.8125rem] font-semibold uppercase leading-[1.6] tracking-[0.04em] text-foreground/70">
             Edge-powered traffic monitoring, vehicle tracking and evidence-led incident review.
           </p>
-          <p className="mt-4 max-w-md text-[0.7rem] font-semibold uppercase leading-[1.6] tracking-[0.04em] text-foreground/70">
+          <p className="mt-4 max-w-md text-[0.8125rem] font-semibold uppercase leading-[1.6] tracking-[0.04em] text-foreground/70">
             The traffic edition of the main VisionTrack project at{" "}
             <a
               href="https://visiontrackai.site"
