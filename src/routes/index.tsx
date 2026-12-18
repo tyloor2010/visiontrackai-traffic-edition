@@ -33,14 +33,14 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       {
         property: "og:url",
-        content: "https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/",
+        content: "https://tyloor2010.github.io/visiontrackai-traffic-edition/",
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
         rel: "canonical",
-        href: "https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/",
+        href: "https://tyloor2010.github.io/visiontrackai-traffic-edition/",
       },
     ],
   }),

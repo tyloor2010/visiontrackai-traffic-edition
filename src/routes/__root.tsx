@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "icon",
-        href: "/visiontrackai-traffic-regulation-edition/favicon.svg?v=traffic",
+        href: "/visiontrackai-traffic-edition/favicon.svg?v=traffic",
         type: "image/svg+xml",
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

@@ -2,7 +2,7 @@
 
 VisionTrack is a traffic-management web application for managing camera and video sources, recording traffic observations, and reviewing incidents. The dashboard uses Supabase-backed records and supports browser playback for configured video sources.
 
-**Live demo:** [https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/](https://tyloor2010.github.io/visiontrackai-traffic-regulation-edition/)
+**Live demo:** [https://tyloor2010.github.io/visiontrackai-traffic-edition/](https://tyloor2010.github.io/visiontrackai-traffic-edition/)
 
 ## Architecture and data flow
 
@@ -122,7 +122,7 @@ npm test
 
 ## Deployment
 
-The workflow at `.github/workflows/deploy.yml` runs on pushes to `main`. It uses Node 20, runs `npm install` and `npm run build`, uploads `./dist/client` with `actions/upload-pages-artifact@v3`, and deploys with `actions/deploy-pages@v4`. The build copies the generated SPA shell to `index.html` and `404.html` so GitHub Pages can load the root and route fallback. GitHub Pages must be configured to use **GitHub Actions**. Vite's base path is `/visiontrackai-traffic-regulation-edition/`.
+The workflow at `.github/workflows/deploy.yml` runs on pushes to `main`. It uses Node 20, runs `npm install` and `npm run build`, uploads `./dist/client` with `actions/upload-pages-artifact@v3`, and deploys with `actions/deploy-pages@v4`. The build copies the generated SPA shell to `index.html` and `404.html` so GitHub Pages can load the root and route fallback. GitHub Pages must be configured to use **GitHub Actions**. Vite's base path is `/visiontrackai-traffic-edition/`.
 
 The workflow publishes static client files; it does not provision Supabase or host a TanStack server runtime. Pages can serve the static site, but dashboard server-function operations require a compatible server deployment and configured Supabase environment. On other static hosts, deploy `dist/client` under the configured base path, or change `base` in `vite.config.ts` and rebuild.
 
