@@ -1,6 +1,6 @@
 # Roadmap
 
-- Complete: traffic edition content, supplied road imagery and illustrative traffic preview, preserving the existing visual style.
-- Complete: desktop, current viewport and phone checks; feature controls, hardware tabs, preview views and example packet toggle; all five existing tests passed.
-- Awaiting owner: confirm illustrative showcase versus real operations platform. Camera/device integration requires a real data source if chosen.
-- Awaiting owner: keep the supplied city photo or change to a looping background video. The current version uses the photo.
+- In progress: replace the opening city photo with a short looping video, preserving the current style.
+- Requested: real management dashboard with all traffic-data source options and access for everyone.
+- Requested: saved names and job titles for signed-in people and incident handling attribution.
+- Camera connections require actual camera addresses or device details; do not present illustrative data as live.

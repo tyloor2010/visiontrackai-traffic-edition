@@ -39,12 +39,161 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          full_name: string
+          id: string
+          job_title: string
+        }
+        ComputedFields: never
+        Insert: {
+          full_name: string
+          id: string
+          job_title: string
+        }
+        Update: {
+          full_name?: string
+          id?: string
+          job_title?: string
+        }
+        Relationships: []
+      }
+      traffic_incidents: {
+        Row: {
+          created_at: string
+          description: string
+          handled_by_name: string | null
+          handled_by_title: string | null
+          id: string
+          kind: string
+          occurred_at: string
+          plate: string
+          reviewed_at: string | null
+          source_id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description: string
+          handled_by_name?: string | null
+          handled_by_title?: string | null
+          id?: string
+          kind: string
+          occurred_at: string
+          plate?: string
+          reviewed_at?: string | null
+          source_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          handled_by_name?: string | null
+          handled_by_title?: string | null
+          id?: string
+          kind?: string
+          occurred_at?: string
+          plate?: string
+          reviewed_at?: string | null
+          source_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "traffic_incidents_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "traffic_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      traffic_observations: {
+        Row: {
+          average_speed: number
+          created_at: string
+          id: string
+          lane: string
+          observed_at: string
+          source_id: string
+          user_id: string
+          vehicle_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          average_speed: number
+          created_at?: string
+          id?: string
+          lane: string
+          observed_at: string
+          source_id: string
+          user_id: string
+          vehicle_count: number
+        }
+        Update: {
+          average_speed?: number
+          created_at?: string
+          id?: string
+          lane?: string
+          observed_at?: string
+          source_id?: string
+          user_id?: string
+          vehicle_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "traffic_observations_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "traffic_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      traffic_sources: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          location: string
+          name: string
+          storage_path: string | null
+          stream_url: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          location: string
+          name: string
+          storage_path?: string | null
+          stream_url?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          location?: string
+          name?: string
+          storage_path?: string | null
+          stream_url?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      traffic_summary: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       [_ in never]: never
