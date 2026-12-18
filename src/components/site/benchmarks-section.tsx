@@ -2,35 +2,35 @@ import { COPY, EYEBROW, PANEL, Section } from "./section";
 
 const BENCHMARKS = [
   {
-    value: "100–200 ms",
-    label: "Latency",
-    text: "From object appearance in the frame to alert / actuator trigger.",
+    value: "Edge-first",
+    label: "Local Processing",
+    text: "Measure detection-to-alert latency on the selected hardware and camera streams.",
   },
   {
-    value: "~95%+",
-    label: "Bandwidth Reduction",
-    text: "~10–30 MB/min raw video vs. ~50–200 KB/min alert packets.",
+    value: "Metadata",
+    label: "Network Efficiency",
+    text: "Compare event packets and snapshots with full video streaming during a field pilot.",
   },
   {
-    value: "Stable FPS",
-    label: "Real-time Stability",
-    text: "Consistent edge FPS without frame drops.",
+    value: "Per lane",
+    label: "Traffic Accuracy",
+    text: "Validate vehicle counts, direction and calibrated speed against reviewed footage.",
   },
   {
-    value: "Safe vs. Direct",
-    label: "Classification Reliability",
-    text: "Distinguishing lateral safe passes from direct approaching trajectories under solar glare / darkness.",
+    value: "Human review",
+    label: "Evidence Quality",
+    text: "Check event images and Arabic / English plate recognition in daylight, rain and at night.",
   },
 ];
 
 const SCALE = [
   {
-    title: "EVA Astronaut Safety",
-    text: "Monitoring astronauts and floating tools during spacewalks.",
+    title: "Adaptive Signal Timing",
+    text: "Use queue lengths and lane demand to recommend signal timing changes, subject to approved controller integration.",
   },
   {
-    title: "Autonomous Hull & Solar Panel Inspection",
-    text: "Detecting micro-cracks or micrometeoroid damage on external spacecraft surfaces.",
+    title: "City-wide Operations",
+    text: "Bring multiple junctions into one view with camera health, incident alerts and historical traffic comparisons.",
   },
 ];
 
@@ -40,7 +40,8 @@ export function BenchmarksSection() {
       id="benchmarks"
       index="05"
       label="Benchmarks"
-      title="Target engineering benchmarks and what comes next"
+      title="What a field pilot needs to prove"
+      intro="Validation goals, not measured results. Performance depends on hardware, camera placement and local road conditions."
     >
       <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {BENCHMARKS.map((item) => (
@@ -54,7 +55,7 @@ export function BenchmarksSection() {
         ))}
       </div>
 
-      <p className={`${EYEBROW} mt-16`}>Scalability Beyond Debris</p>
+      <p className={`${EYEBROW} mt-16`}>Beyond a single junction</p>
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         {SCALE.map((item) => (
           <article key={item.title} className={PANEL}>

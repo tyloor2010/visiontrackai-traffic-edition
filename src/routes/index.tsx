@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, UserRoundPlus } from "lucide-react";
 import { useState } from "react";
 
-import moon from "@/assets/moon-astronaut.jpg.asset.json";
+import city from "@/assets/traffic-city.jpg.asset.json";
 import { BenchmarksSection } from "@/components/site/benchmarks-section";
 import { ContactDialog } from "@/components/site/contact-dialog";
 import { DemoSection } from "@/components/site/demo-section";
@@ -18,17 +18,17 @@ import { TeamSection } from "@/components/site/team-section";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VisionTrack: Orbital — Real-Time Space Debris Detection" },
+      { title: "VisionTrack: Traffic — Smart Traffic Monitoring" },
       {
         name: "description",
         content:
-          "VisionTrack: Orbital (SpaceBox-01) is an autonomous offline edge AI vision system for real-time space debris detection and satellite collision avoidance.",
+          "VisionTrack: Traffic turns existing road cameras into a connected system for vehicle tracking, traffic flow analysis and evidence-led incident review.",
       },
-      { property: "og:title", content: "VisionTrack: Orbital — Real-Time Space Debris Detection" },
+      { property: "og:title", content: "VisionTrack: Traffic — Smart Traffic Monitoring" },
       {
         property: "og:description",
         content:
-          "SpaceBox-01 detects and tracks approaching debris on board the satellite, estimates collision risk and triggers avoidance without waiting for Earth.",
+          "Vision Box processes road footage locally, tracks vehicles and sends compact traffic data and incident snapshots to a central dashboard.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,23 +40,23 @@ export const Route = createFileRoute("/")({
 const SERVICES = [
   {
     title: "Local Processing",
-    text: "All video frames are analyzed in real time directly inside the onboard SpaceBox-01 unit, completely offline at the edge. Raw video is never streamed to Earth, so there is no waiting on ground communication.",
+    text: "Vision Box analyzes camera footage at the junction. Only traffic metadata and selected snapshots travel to the control centre, with local buffering when the connection drops.",
   },
   {
-    title: "Risk Estimation",
-    text: "Tracks each object's bounding box expansion and direction across consecutive frames to judge whether it is on a direct collision course, then calculates collision probability and time-to-impact.",
+    title: "Vehicle Tracking",
+    text: "Cars, buses, trucks, motorcycles and pedestrians are identified and followed with a persistent track ID. Each journey through the frame is counted once.",
   },
   {
-    title: "Auto Avoidance",
-    text: "When collision probability passes the safety threshold, the system sends an immediate trigger to the satellite's guidance system to start an avoidance maneuver.",
+    title: "Violation Review",
+    text: "Red-light crossings, wrong-way driving, speeding and prohibited stops are flagged with time, location and image evidence for an operator to review.",
   },
   {
-    title: "Bandwidth Saving",
-    text: "Only a compact JSON alert packet and a single compressed snapshot are sent to ground control, targeting 95%+ bandwidth savings compared with continuous raw video.",
+    title: "Traffic Flow",
+    text: "Lane-by-lane counts, average speeds and queue patterns help operators understand where traffic is building up and plan signal timing changes.",
   },
   {
-    title: "Live Telemetry",
-    text: "A monitoring dashboard shows the live detection feed, Safe, Warning and Critical states, FPS, latency, bandwidth saved, active tracked objects and the alerts log.",
+    title: "Central Monitoring",
+    text: "One central view brings together camera health, junction activity and incident alerts. Human review remains part of the enforcement workflow.",
   },
 ];
 
@@ -75,10 +75,12 @@ function Index() {
           className="relative isolate flex min-h-screen w-full flex-col overflow-hidden bg-background text-foreground"
         >
           <img
-            src={moon.url}
-            alt="Astronaut standing on the Moon looking at Earth at night"
+            src={city.url}
+            alt="City junction with traffic cameras and connected road monitoring"
+            width={736}
+            height={736}
             fetchPriority="high"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_70%]"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]"
           />
           <div className="scrim-top absolute inset-0 -z-10" />
           <div className="scrim-side absolute inset-0 -z-10" />
@@ -116,7 +118,7 @@ function Index() {
               <span className="grid size-[2em] place-items-center rounded-full border border-foreground/50">
                 <UserRoundPlus className="size-[1em]" />
               </span>
-              Live Demo
+              Traffic Preview
             </a>
             <MobileMenu onContact={() => setContactOpen(true)} />
           </header>
@@ -125,11 +127,11 @@ function Index() {
             <section className="text-glow">
               <h1 className="font-display text-[clamp(1.75rem,2.95vw,3.6rem)] leading-[1.08] text-ice">
                 <span className="md:block md:whitespace-nowrap">Real-Time </span>
-                <span className="md:block md:whitespace-nowrap">Space Debris </span>
-                <span className="md:block">Detection</span>
+                <span className="md:block md:whitespace-nowrap">Traffic Flow </span>
+                <span className="md:block">Monitoring</span>
               </h1>
               <p className="mt-[2.2vw] max-w-[22vw] text-[clamp(0.6rem,0.74vw,0.8rem)] font-semibold uppercase leading-[1.5] tracking-[0.04em] max-md:mt-5 max-md:max-w-xs">
-                Autonomous offline edge AI vision system for satellite collision avoidance.
+                Connected road intelligence. Local processing. A clearer view of every junction.
               </p>
               <div className="mt-[2.4vw] flex items-center gap-[2.6vw] text-[clamp(0.625rem,0.82vw,0.875rem)] font-semibold max-md:mt-6 max-md:gap-6">
                 <a
@@ -139,7 +141,7 @@ function Index() {
                   <span className="grid size-[2.2em] place-items-center rounded-full border border-foreground/50">
                     <ArrowUpRight className="size-[1.1em]" />
                   </span>
-                  SpaceBox-01
+                  Vision Box
                 </a>
                 <button
                   type="button"
@@ -207,10 +209,10 @@ function Index() {
             <div className="hidden md:block" />
             <div className="text-glow">
               <p className="font-display text-[clamp(1.5rem,3.1vw,3.7rem)] leading-[1.12]">
-                28,000 km/h
+                Every lane.
               </p>
               <p className="mt-[0.9vw] text-[clamp(0.6rem,0.78vw,0.85rem)] font-medium max-md:mt-2">
-                Debris speed in Low Earth Orbit
+                One connected view of your city
               </p>
             </div>
           </div>

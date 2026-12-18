@@ -4,33 +4,33 @@ import { COPY, EYEBROW, PANEL, Section } from "./section";
 
 const PILLARS = [
   {
-    title: "100% Offline Edge Processing",
-    text: "All video frames are analyzed directly onboard the satellite. Raw video is never streamed to Earth.",
+    title: "Process at the junction",
+    text: "Vision Box receives existing IP camera streams and runs vehicle detection locally. A temporary connection loss does not stop local analysis.",
   },
   {
-    title: "Trajectory & Risk Estimation",
-    text: "Computes changes in bounding box area (ΔArea) and directional velocity vectors across consecutive frames (Optical Flow / Bounding Box Expansion) to distinguish harmless passing debris from direct collision courses.",
+    title: "Understand movement",
+    text: "Persistent vehicle IDs support lane counts, direction checks and traffic flow analysis. Calibrated road distances are required before estimating speed.",
   },
   {
-    title: "Autonomous Avoidance + 95%+ Bandwidth Saving",
-    text: "When collision risk crosses the safety threshold, the system triggers an immediate local alert for the satellite's guidance/propulsion system and transmits only a lightweight JSON alert packet + one single compressed JPEG snapshot to ground control.",
+    title: "Send evidence, not every frame",
+    text: "Compact event packets and selected snapshots reach the central dashboard. Operators review the evidence before a violation is confirmed.",
   },
 ];
 
 const TRADITIONAL = [
   "Continuous raw video stream",
-  "Ground station processing",
-  "High latency",
-  "~10–30 MB/min bandwidth",
-  "High power drain",
+  "Central video processing",
+  "Network-dependent response",
+  "High bandwidth demand",
+  "Gaps when disconnected",
 ];
 
 const VISIONTRACK = [
-  "Onboard Edge AI",
-  "Real-time local detection",
-  "~100–200 ms latency",
-  "~50–200 KB/min alert packets",
-  "~95%+ Bandwidth Saved",
+  "Local Vision Box processing",
+  "Vehicle detection & tracking",
+  "Lane counts & event detection",
+  "Metadata + evidence snapshots",
+  "Buffered during connection loss",
 ];
 
 function Flow({ steps, highlight }: { steps: string[]; highlight: boolean }) {
@@ -71,8 +71,8 @@ export function SolutionSection() {
       id="solution"
       index="02"
       label="Solution"
-      title="From terrestrial VisionTrack AI to an autonomous orbital defense node"
-      intro="SpaceBox-01 mounts on the satellite's exterior and makes every decision on board, with no dependence on ground communication."
+      title="From road footage to informed decisions"
+      intro="Existing cameras. A local Vision Box. One central view. A practical architecture built around the roads you already operate."
     >
       <div className="mt-12 grid gap-5 lg:grid-cols-3">
         {PILLARS.map((pillar, i) => (
@@ -87,12 +87,14 @@ export function SolutionSection() {
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         <article className={PANEL}>
           <p className={EYEBROW}>Traditional Approach</p>
-          <h3 className="mt-4 font-display text-base text-foreground/80">Process on the ground</h3>
+          <h3 className="mt-4 font-display text-base text-foreground/80">
+            Send every frame to the centre
+          </h3>
           <Flow steps={TRADITIONAL} highlight={false} />
         </article>
         <article className={PANEL}>
-          <p className={EYEBROW}>VisionTrack: Orbital (SpaceBox-01)</p>
-          <h3 className="mt-4 font-display text-base text-ice">Process on board</h3>
+          <p className={EYEBROW}>VisionTrack: Traffic (Vision Box)</p>
+          <h3 className="mt-4 font-display text-base text-ice">Understand the road locally</h3>
           <Flow steps={VISIONTRACK} highlight />
         </article>
       </div>

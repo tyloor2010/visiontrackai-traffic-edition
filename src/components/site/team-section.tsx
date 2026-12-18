@@ -43,10 +43,11 @@ export function TeamSection() {
         className={`${GLASS} mt-16 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]`}
       >
         <div className="min-w-0">
-          <p className={EYEBROW}>Version 2 · Space Edition</p>
+          <p className={EYEBROW}>Traffic Edition · Vision Box</p>
           <p className={`${COPY} mt-4 max-w-[44rem]`}>
-            This site is the second version of VisionTrack: the space edition of the main
-            VisionTrack project, which lives at visiontrackai.site.
+            This edition brings VisionTrack to the road: traffic monitoring, local camera processing
+            and a central view of city operations. Explore the original project at
+            visiontrackai.site.
           </p>
         </div>
         <a href="https://visiontrackai.site" target="_blank" rel="noopener" className={PILL}>

@@ -77,11 +77,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VisionTrack: Orbital" },
-      { name: "description", content: "Autonomous offline edge AI vision system for real-time space debris detection and satellite collision avoidance." },
+      { title: "VisionTrack: Traffic" },
+      {
+        name: "description",
+        content:
+          "Edge-powered traffic monitoring, vehicle tracking and evidence-led incident review.",
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "VisionTrack: Orbital" },
-      { property: "og:description", content: "Autonomous offline edge AI vision system for real-time space debris detection and satellite collision avoidance." },
+      { property: "og:title", content: "VisionTrack: Traffic" },
+      {
+        property: "og:description",
+        content:
+          "Edge-powered traffic monitoring, vehicle tracking and evidence-led incident review.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

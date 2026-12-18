@@ -62,12 +62,13 @@ export function ContactDialog({ open, onOpenChange }: ContactDialogProps) {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto rounded-2xl border-foreground/20 bg-background/95 p-7 backdrop-blur-xl max-sm:w-[calc(100vw-2rem)] max-sm:rounded-2xl">
         <DialogHeader>
-          <p className={EYEBROW}>VisionTrack: Orbital (SpaceBox-01)</p>
+          <p className={EYEBROW}>VisionTrack: Traffic (Vision Box)</p>
           <DialogTitle className="font-display text-xl font-normal text-ice">
             Contact Us
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed text-foreground/70">
-            Project inquiries from competition judges, mentors and aerospace collaborators.
+            Project inquiries from competition judges, mentors and transport and city infrastructure
+            collaborators.
           </DialogDescription>
         </DialogHeader>
 
