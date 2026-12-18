@@ -1,6 +1,7 @@
 # Roadmap
 
-- In progress: replace the opening city photo with a short looping video, preserving the current style.
-- Requested: real management dashboard with all traffic-data source options and access for everyone.
-- Requested: saved names and job titles for signed-in people and incident handling attribution.
-- Camera connections require actual camera addresses or device details; do not present illustrative data as live.
+- Complete: eight-second looping opening video from the supplied city photo, preserving the style, with pause and reduced-motion support.
+- Complete: publicly accessible management dashboard with camera video addresses, private uploads, manual sources and clearly labelled examples.
+- Complete: saved names and job titles, traffic observations and totals, incident statuses and handler attribution.
+- Complete: temporary-account browser checks for saved records, upload playback, source choices, filters, reload persistence, sign-out and phone layout; all 11 tests passed.
+- Awaiting owner: real camera or Vision Box connection details for automatic detection, incident delivery and device monitoring. No live hardware connection is claimed.

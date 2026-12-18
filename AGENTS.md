@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
-- The site is one page: `src/routes/index.tsx` holds the first screen and composes anchored sections from `src/components/site/*`; navigation uses in-page anchors. Why: the owner asked for one smooth-scrolling shell.
+- The public showcase is one page: `src/routes/index.tsx` holds the first screen and composes anchored sections from `src/components/site/*`; navigation uses in-page anchors. Why: the owner asked for one smooth-scrolling shell.
 - Demo risk maths (TTI, collision probability, status thresholds) lives in `src/lib/collision.ts` as pure functions with tests in `src/test/collision.test.ts`; the canvas only draws. Why: the rules stay testable.
 - Contact messages are stored in `contact_submissions` from server code, then emailed with `notifyOwner`. Why: no message may depend on email alone.
+
+- The public `/dashboard` route composes `src/components/dashboard/*`; signed-in operations use `src/lib/traffic.functions.ts` and caller-scoped Lovable Cloud policies. Why: everyone can open the control centre without exposing saved camera addresses or operator records.
